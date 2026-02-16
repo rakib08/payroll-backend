@@ -23,7 +23,7 @@ export class PayrollEntry {
   netPay: number;
 
   @Column('decimal', { precision: 10, scale: 2, nullable: true })
-  hoursWorked?: number; // for hourly employees
+  hoursWorked?: number; 
 
   @Column({ default: 'pending' })
   status: 'pending' | 'processed';

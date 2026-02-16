@@ -15,8 +15,8 @@ export class PdfService {
       doc.fontSize(20).text('Pay Slip', { align: 'center' });
       doc.moveDown();
 
-      // Company (hardcoded for MVP)
-      doc.fontSize(12).text('ABC Company Ltd.');
+      // Company 
+      doc.fontSize(12).text('ABC Company Ltd.'); //hardcoded for MVP
       doc.text('123 Business Road, Dhaka');
       doc.moveDown();
 

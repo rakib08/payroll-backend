@@ -7,7 +7,7 @@ export class Employee {
   id: string;
 
   @Column({ unique: true })
-  employeeId: string; // Company's internal ID (e.g., EMP001)
+  employeeId: string;
 
   @Column()
   name: string;
@@ -16,8 +16,7 @@ export class Employee {
   salaryType: 'hourly' | 'salary';
 
   @Column('decimal', { precision: 10, scale: 2 })
-  rate: number; // hourly rate OR monthly salary
-
+  rate: number; 
   @Column({ default: 'active' })
   status: 'active' | 'inactive';
 

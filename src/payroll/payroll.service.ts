@@ -16,7 +16,7 @@ export class PayrollService {
   ) {}
 
   // SIMPLIFIED TAX: Flat 10% tax on anything above 300,000/month
-  // In reality, Bangladesh has progressive slabs - we'll make it more accurate later
+ 
   calculateTax(grossPay: number): number {
     const monthlyThreshold = 300000; // Simplified threshold
     if (grossPay <= monthlyThreshold) return 0;
@@ -33,17 +33,17 @@ export class PayrollService {
   }
 
   async runPayroll(month: number, year: number): Promise<PayrollRun> {
-    // 1. Create a new payroll run
+    //Create a new payroll run
     const payrollRun = await this.payrollRunRepository.save({
       month,
       year,
       status: 'draft',
     });
 
-    // 2. Get all active employees
+    // Get all active employees
     const employees = await this.employeesService.findAll();
 
-    // 3. Calculate pay for each employee
+    // Calculate pay for each employee
     for (const employee of employees) {
       let grossPay = 0;
       let hoursWorked = null;
